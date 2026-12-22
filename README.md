@@ -531,7 +531,7 @@ The `apply_checkerboard_pattern` function applies a checkerboard pattern to the 
 <section id="thanks">
 
 <p>To <a href="https://github.com/Rrodor">Rrodor (Romeo Rodor)</a>: who provided guidance on the project's logic, and its various algorithms.</p>
-<p>To Sherpa: who provided source on Perlin algorithm, and advices.</p>
+<p>To Sherpa: who provided sources on the Perlin algorithm, and advice.</p>
 </section>
 
 </div>
