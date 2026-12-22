@@ -3,107 +3,149 @@
 ### 42_cursus_miniRT![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 <div align="left">
-    
+
 ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
 
 <nav>
-    
+
 ### Summary![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 <ul>
-    <li><a href="#Introduction">Introduction</a></li>
-    <li><a href="#Render">Render</a></li>
-    <li><a href="#Structure">Structure</a></li>
-    <li><a href="#Code overview">Code overview</a></li>
-    <li><a href="#Raytracing">Raytracing</a></li>
-    <li><a href="#Lighting">Lighting</a></li>
-    <li><a href="#Perlin algorithm">Perlin algorithm</a></li>
-    <li><a href="#Checkerboard algorithm">Execution Breakdown</a></li>
-    <li><a href="#Conclusion">Conclusion</a></li>
-    <li><a href="#Thanks">Thanks</a></li>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#common-instructions">Common Instructions</a></li>
+    <li><a href="#mandatory-part">Mandatory Part</a></li>
+    <li><a href="#bonus-part">Bonus Part</a></li>
+    <li><a href="#code-overview">Code Overview</a></li>
+    <li><a href="#render">Render</a></li>
+    <li><a href="#organization-and-task-distribution">Organization and Task Distribution</a></li>
+    <li><a href="#execution-breakdown">Execution Breakdown</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#thanks">Thanks</a></li>
 </ul>
 </nav>
 
 ### Introduction![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-<section id="Introduction">
+<section id="introduction">
 
 <div align="justify">
 
 The fourth circle of projects at 42 school offers students two choices in the field of graphics: Cub3d, a minimalist 3D game based on raycasting, and MiniRT, which involves developing a raytracing engine capable of generating images following the principles of geometric optics. Cub3d, with its focus on creating an interactive 2.5D environment, is often favored for its fun aspect. MiniRT, however, is perceived as a more technical project, requiring a deep understanding of algorithms and mathematics applied to image synthesis. It was this algorithmic and mathematical aspect that piqued my interest, despite my initially literary background. I wanted to tackle a project that would require me to deepen these skills while taking on a personal challenge.
 
-To effectively organize the work, we divided the responsibilities with my partner. He handled the parsing of scene files and the integration of the graphics library, while I took charge of implementing the raytracing and associated algorithms.
-
 In my view, MiniRT is based on two essential pillars: on the one hand, the implementation of complex algorithms in C language, such as the Perlin algorithm for procedural noise; on the other hand, the progressive learning of the steps involved in raytracing, from ray intersections with objects to managing reflections and shadows. This README aims to retrace these various stages, highlighting the challenges encountered and the solutions provided.
 
-<div align="left">
-
-### Render![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-<section id="Render">
-
-<div align="left">
-	
-#### temple.rt
-
-<div align="center">
-
-  <a href="https://github.com/FlorentBelotti/42_cursus_miniRT">
-<img src="https://github.com/FlorentBelotti/42_cursus_miniRT/blob/main/Scene/render/Capture%20d%E2%80%99%C3%A9cran%20du%202024-09-16%2022-32-38.png" alt="GIF Description" width="80%">
-
-  </a>&nbsp;&nbsp;&nbsp;&nbsp;
+</div>
+</section>
 
 <div align="left">
 
-#### eclipse.rt
+### Common Instructions![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+<section id="common-instructions">
 
-<div align="center">
-
-  <a href="https://github.com/FlorentBelotti/42_cursus_miniRT">
-<img src="https://github.com/FlorentBelotti/42_cursus_miniRT/blob/main/Scene/render/Capture%20d%E2%80%99%C3%A9cran%20du%202024-09-16%2022-35-00.png" alt="GIF Description" width="80%">
-</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<ul>
+    <li>The project must be written in C and conform to the coding norm.</li>
+    <li>Functions must handle errors gracefully without causing unexpected termination (e.g., segmentation faults, bus errors, double free).</li>
+    <li>All allocated memory must be properly freed to avoid leaks.</li>
+    <li>A Makefile must be provided to compile the project with the necessary flags: -Wall, -Wextra, and -Werror.</li>
+    <li>The Makefile should include at least the rules: <code>$(NAME)</code>, <code>all</code>, <code>clean</code>, <code>fclean</code>, and <code>re</code>.</li>
+    <li>The libft is allowed, along with the math library (<code>-lm</code>).</li>
+    <li>The graphics must be done with the MiniLibX.</li>
+</ul>
+</section>
 
 <div align="left">
 
-### Structure![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-<section id="Structure">
-    
+### Mandatory Part![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+<section id="mandatory-part">
+
+<p>Your MiniRT must take a scene description file with the <code>.rt</code> extension as its only argument, and render it in a window:</p>
+<ul>
+    <li>Handle at least three simple objects: plane, sphere, and cylinder, with all their intersections, including the inside of an object.</li>
+    <li>Allow resizing the unique properties of objects (diameter of a sphere, diameter and height of a cylinder).</li>
+    <li>Apply translations and rotations to objects, lights, and the camera (spheres and lights do not rotate).</li>
+    <li>Manage light: spot brightness, hard shadows, ambient lighting (objects are never completely in the dark), and diffuse lighting.</li>
+    <li>Keep the window management smooth (switching windows, minimizing), and quit cleanly with <code>ESC</code> or the red cross.</li>
+    <li>Exit properly with <code>Error</code> and an explicit message when the scene file is misconfigured.</li>
+</ul>
+<p>The scene file contains one element per line. Elements written with a capital letter can only be declared once:</p>
+<ul>
+    <li><code>A</code> ambient lighting: ratio in [0.0, 1.0], R,G,B color.</li>
+    <li><code>C</code> camera: position, normalized orientation vector, horizontal field of view in [0, 180].</li>
+    <li><code>L</code> light: position, brightness ratio in [0.0, 1.0], R,G,B color (unused in the mandatory part).</li>
+    <li><code>sp</code> sphere: center, diameter, R,G,B color.</li>
+    <li><code>pl</code> plane: point, normalized normal vector, R,G,B color.</li>
+    <li><code>cy</code> cylinder: center, normalized axis vector, diameter, height, R,G,B color.</li>
+</ul>
+</section>
+
+<div align="left">
+
+### Bonus Part![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+<section id="bonus-part">
+
+<p>The bonus part asks for specular reflection (full Phong model), a checkerboard color disruption, colored and multiple lights, one more second-degree object, and bump map textures. In this project, the bonus features are built into the same executable:</p>
+<ul>
+    <li>Specular light, added to the ambient and diffuse components of each light.</li>
+    <li>Several <code>L</code> lights per scene, each with its own color.</li>
+    <li>The cone (<code>co</code>: position, axis, diameter, height, R,G,B color).</li>
+    <li>A checkerboard pattern on planes, spheres, cylinders, and cones, enabled by adding <code>checkerboard</code> at the end of an object's line.</li>
+    <li>A bump effect computed with Perlin noise instead of a texture image, enabled with <code>P &lt;octaves&gt; &lt;frequency&gt; &lt;persistence&gt; &lt;intensity&gt;</code> at the end of an object's line.</li>
+</ul>
+
+```
+sp 0.00,0.00,0.00 10.00 250,250,250 P 6 0.9 0.5 0.2 checkerboard
+pl 0.00,-10.00,0.00  0.00,1.00,0.00  255,252,240 P 6 0.9 0.5 0.2
+```
+</section>
+
+<div align="left">
+
+### Code Overview![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+<section id="code-overview">
+
 ```css
 MiniRT/
-├── include/
-│   ├── Minilibx/
-│   ├── Libft/
+├── Includes/
+│   ├── 42_cursus_libft/
+│   ├── minilibx-linux/        (submodule)
 │   ├── miniRT.h
 │
 ├── Scene/
+│   ├── custom/                (cone, eclipse, sphere, temple, x_cylinder, y_cylinder)
+│   ├── error/                 (misconfigured scenes)
+│   ├── render/                (screenshots)
 │
 ├── Src/
+│   ├── debug/
+│   │   ├── print_all.c
+│   │
 │   ├── draw/
 │   │   ├── checkerboard/
-│   │   │   ├── checkerboard_algo.c/
-│   │   │   ├── checkerboard.c/
-│   │   │ 
+│   │   │   ├── checkerboard_algo.c
+│   │   │   ├── checkerboard.c
+│   │   │
 │   │   ├── intersection/
-│   │   │   ├── cap.c/
-│   │   │   ├── cone.c/
-│   │   │   ├── cylinder.c/
-│   │   │   ├── intersection.c/
-│   │   │   ├── plane.c/
-│   │   │   ├── sphere.c/
-│   │   │ 
+│   │   │   ├── cap.c
+│   │   │   ├── cone.c
+│   │   │   ├── cylinder.c
+│   │   │   ├── intersection.c
+│   │   │   ├── plane.c
+│   │   │   ├── sphere.c
+│   │   │
 │   │   ├── lighting/
-│   │   │   ├── lighting.c/
-│   │   │   ├── shadow.c/
-│   │   │ 
+│   │   │   ├── lighting.c
+│   │   │   ├── shadow.c
+│   │   │
 │   │   ├── perlin/
-│   │   │   ├── noise.c/
-│   │   │   ├── perlin.c/
-│   │   │ 
+│   │   │   ├── noise.c
+│   │   │   ├── perlin.c
+│   │   │
 │   │   ├── utils/
-│   │   │   ├── intersection_utils.c/
-│   │   │   ├── lighting_utils.c/
-│   │   │   ├── math_utils.c/
-│   │   │   ├── noise_utils.c/
-│   │   │   ├── vector_utils.c/
-│   │   │ 
+│   │   │   ├── intersection_utils.c
+│   │   │   ├── lighting_utils.c
+│   │   │   ├── math_utils.c
+│   │   │   ├── noise_utils.c
+│   │   │   ├── vector_utils.c
+│   │   │
 │   │   ├── raytracing.c
 │   │   ├── render.c
 │   │
@@ -129,15 +171,69 @@ MiniRT/
 ├── README.md
 ```
 
-### Code overview![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-<section id="Code overview">
+<ul>
+    <li><code>main.c</code>: Checks the arguments, opens the MiniLibX window (800 x 600), parses the scene, renders it once, and installs the hooks.</li>
+    <li><code>parsing/</code>: Reads the <code>.rt</code> file line by line, checks the extension, the format and range of each value, and the presence of the ambient light, the camera, and at least one light. Each error prints an <code>Error:</code> message before exiting. The scenes in <code>Scene/error/</code> exercise these cases.</li>
+    <li><code>draw/</code>: The raytracer itself: ray generation, intersections with each object, lighting and shadows, Perlin noise, and the checkerboard (see <a href="#execution-breakdown">Execution Breakdown</a>).</li>
+    <li><code>minilibx_management/</code>: The image buffer and the events. <code>ESC</code> and the red cross free everything and quit. <code>W</code>/<code>S</code> move the camera forward and backward, <code>A</code>/<code>D</code> sideways, <code>Q</code>/<code>E</code> down and up, and the arrow keys rotate it by 5 degrees; each move renders the scene again.</li>
+    <li><code>debug/</code>: Printing helpers for the parsed scene, commented out.</li>
+</ul>
+</section>
 
+<div align="left">
 
+### Render![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+<section id="render">
+
+#### temple.rt
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/FlorentBelotti/42_cursus_miniRT/main/Scene/render/Capture%20d%E2%80%99%C3%A9cran%20du%202024-09-16%2022-32-38.png" alt="temple.rt rendered by miniRT: a colonnade of cylinders and spheres lit in purple, with a gold light at the back" width="80%">
+</div>
+
+#### eclipse.rt
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/FlorentBelotti/42_cursus_miniRT/main/Scene/render/Capture%20d%E2%80%99%C3%A9cran%20du%202024-09-16%2022-35-00.png" alt="eclipse.rt rendered by miniRT: a red sea in Perlin noise, cones, and an eclipse" width="80%">
+</div>
+
+#### sphere.rt
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/FlorentBelotti/42_cursus_miniRT/main/Scene/render/Capture%20d%E2%80%99%C3%A9cran%20du%202024-09-16%2022-42-12.png" alt="sphere.rt rendered by miniRT: a checkerboard sphere above a plane perturbed by Perlin noise" width="80%">
+</div>
+
+#### cone.rt
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/FlorentBelotti/42_cursus_miniRT/main/Scene/render/Capture%20d%E2%80%99%C3%A9cran%20du%202024-09-16%2022-45-17.png" alt="cone.rt rendered by miniRT: a cone lit by a red light and a blue light" width="80%">
+</div>
+
+#### x_cylinder.rt
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/FlorentBelotti/42_cursus_miniRT/main/Scene/render/Capture%20d%E2%80%99%C3%A9cran%20du%202024-09-16%2022-46-33.png" alt="x_cylinder.rt rendered by miniRT: a blue cylinder on a red plane, with two shadows" width="80%">
+</div>
+</section>
+
+<div align="left">
+
+### Organization and Task Distribution![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+<section id="organization-and-task-distribution">
+
+<p>To effectively organize the work, we divided the responsibilities with my partner, <a href="https://github.com/JeanBaptisteDurand">JeanBaptisteDurand</a>. He handled the parsing of scene files and the integration of the graphics library, while I took charge of implementing the raytracing and associated algorithms.</p>
+</section>
+
+<div align="left">
+
+### Execution Breakdown![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+<section id="execution-breakdown">
+
+<p>For my part, I divided the raytracing into four main parts: the raytracing loop and its intersections, the lighting, the Perlin algorithm, and the checkerboard algorithm.</p>
 
 #### Raytracing
-<section id="Raytracing">
 
-```css
+```c
 int	raytracing(t_data *data)
 {
 	t_ray	ray;
@@ -177,7 +273,7 @@ This C function is the core of the raytracing process in the MiniRT project. It 
 The Z-buffer (stored in `data->z_buffer`) is initialized to a maximum value (`DBL_MAX`) for each pixel. It is used to store the distance to the nearest visible object to avoid overlapping issues.
 
 
-```css
+```c
 void	render(t_data *data, t_ray *ray, int x, int y)
 {
 	t_object	*current_object;
@@ -213,7 +309,7 @@ The `render` function is responsible for the final rendering. It processes, pixe
 1. Determine the closest intersection: In the first loop, it identifies the closest intersection to the ray's origin (i.e., the camera's position).
 2. Process the intersection: If an intersection is found, it calculates the exact position of the intersection point in space (based on the distance traveled by the ray and its direction). Then, it determines the pixel's color by considering the lighting and specific characteristics defined in the `scene.rt` file, such as shading or reflection effects.
 
-```css
+```c
 double	get_intersection_distance(t_object *object, t_ray *ray, int code)
 {
 	double	d;
@@ -245,9 +341,8 @@ In reality, this distinction helps to determine whether we want to obtain the en
 We will not go into the details of the intersection equations here. However, in most cases (except for the plane), it involves solving the object's quadratic equation in C. The plane and the cylinder differ slightly from other shapes. The plane does not require solving a quadratic equation, while the cylinder requires considering both the intersection with the cylinder's body and managing intersections with the disks (or "caps" in the code) at its ends.
 
 #### Lighting
-<section id="Lighting">
 
-```css
+```c
 t_color	get_pixel_lighting(t_data *data, t_object *object,
 		t_vector intersection)
 {
@@ -278,7 +373,7 @@ t_color	get_pixel_lighting(t_data *data, t_object *object,
 ```
 The `get_pixel_lighting` function applies raytracing principles at the scale of a single pixel. It sends a light ray from the object's intersection point to the light source. For each light source defined in the `scene.rt` file, the direction of this ray is calculated. Then, the function determines each light source's contribution as follows:
 
-```css
+```c
 int	get_shadow_factor(t_data *data, t_vector intersection, t_light *light)
 {
 	t_ray		shadow_ray;
@@ -308,20 +403,19 @@ int	get_shadow_factor(t_data *data, t_vector intersection, t_light *light)
 ```
 
 1. Ambient light: It is uniform throughout the scene, so its influence is constant and equal on each pixel.
-   
-3. Shadow factor: This factor measures the intensity of the shadow applied to the pixel. The higher the factor, the more pronounced the shadow. To calculate this value, a "shadow ray" is sent from the intersection point to the light source, allowing us to assess if the pixel is partially or fully in shadow.
 
-4. Diffuse light: It is the direct light cast by a light source on the object. It depends on the angle between the light ray's direction and the object's surface.
+2. Shadow factor: This factor measures the intensity of the shadow applied to the pixel. The higher the factor, the more pronounced the shadow. To calculate this value, a "shadow ray" is sent from the intersection point to the light source, allowing us to assess if the pixel is partially or fully in shadow.
 
-5. Specular light: This component is responsible for the intense reflections near light sources. It creates a "halo" effect by saturating the most directly exposed pixels, adding depth and texture to the object.
+3. Diffuse light: It is the direct light cast by a light source on the object. It depends on the angle between the light ray's direction and the object's surface.
+
+4. Specular light: This component is responsible for the intense reflections near light sources. It creates a "halo" effect by saturating the most directly exposed pixels, adding depth and texture to the object.
 
 #### Perlin algorithm
-<section id="Perlin algorithm">
 
 The Perlin algorithm is a popular technique for generating procedural textures in a realistic and organic manner, often used to create effects like rough surfaces, clouds, or geometry perturbations in 3D simulations. Unlike regular patterns, Perlin generates smooth, continuous "noise" that is well-suited for natural variations. In the context of raytracing, it can be used to add complex details to objects by slightly perturbing their surfaces, creating bump mapping effects (relief) without having to model complex geometry.
 
 
-```css
+```c
 void	perturb_normal(t_vector *normal, t_object *object,
 		t_vector intersection)
 {
@@ -354,7 +448,7 @@ The `perturb_normal` function applies a bump mapping effect to an object's surfa
 
 This process subtly deforms the normal, creating the illusion of an irregular surface without modifying the object's geometry.
 
-```css
+```c
 double	perlin(double x, double y)
 {
 	t_perlin	parts;
@@ -394,9 +488,8 @@ The `perlin` function generates a two-dimensional Perlin noise value based on th
    - Result: The final result is a smooth, continuous noise that varies based on the `x` and `y` coordinates, producing a realistic and organic texture.
 
 #### Checkerboard algorithm
-<section id="Checkerboard algorithm">
 
-```css
+```c
 t_color	apply_checkerboard_pattern(t_object *object, t_vector inter)
 {
 	t_checker	checker;
@@ -422,17 +515,24 @@ t_color	apply_checkerboard_pattern(t_object *object, t_vector inter)
 
 The `apply_checkerboard_pattern` function applies a checkerboard pattern to the objects in the scene. The checkerboard is a repetitive pattern of alternating colored squares (usually black and white) that gives a characteristic visual effect. The function handles several types of objects: planes, spheres, cylinders, and cones, adapting the pattern to the geometry of each object.
 
+</section>
+
+<div align="left">
 
 ### Conclusion![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-<section id="Conclusion">
+<section id="conclusion">
 
-If I have one piece of advice to give, it would be to focus on getting a basic render as quickly as possible, no matter how simple it is. This initial render will serve as a guideline for the project, making it easier to verify progress and improvements as you go.
+<p>If I have one piece of advice to give, it would be to focus on getting a basic render as quickly as possible, no matter how simple it is. This initial render will serve as a guideline for the project, making it easier to verify progress and improvements as you go.</p>
+</section>
+
+<div align="left">
 
 ### Thanks![---------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-<section id="Thanks">
+<section id="thanks">
 
-<p>
-To <a href="https://github.com/Rrodor">Rrodor (Romeo Rodor)</a>: who provided guidance on the project's logic, and its various algorithms.
-</p>
-To Sherpa: who provided source on Perlin algorithm, and advices.
-</p>
+<p>To <a href="https://github.com/Rrodor">Rrodor (Romeo Rodor)</a>: who provided guidance on the project's logic, and its various algorithms.</p>
+<p>To Sherpa: who provided source on Perlin algorithm, and advices.</p>
+</section>
+
+</div>
+</div>
